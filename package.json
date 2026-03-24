@@ -1,0 +1,39 @@
+{
+  "name": "rest-acp",
+  "version": "0.1.0",
+  "description": "OpenAI-compatible REST API server backed by GitHub Copilot via ACP",
+  "type": "module",
+  "files": [
+    "dist/",
+    "README.md",
+    "package.json"
+  ],
+  "bin": {
+    "rest-acp": "./dist/bin/rest-acp.js"
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/src/index.js",
+      "types": "./dist/src/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepack": "npm run build",
+    "start": "node dist/bin/rest-acp.js",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^0.16.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}
